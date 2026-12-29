@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing Awareness and Detection Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Phishing Awareness and Detection Platform</h1>
+    <nav>
+      <button data-view="check">Check</button>
+      <button data-view="learn">Learn</button>
+      <button data-view="quiz">Quiz</button>
+      <button data-view="report">Report</button>
+      <button data-view="account">Account</button>
+    </nav>
+  </header>
+  <main>
+    <p id="status" role="status"></p>
+
+    <section id="check">
+      <form id="url-form">
+        <label>Suspicious link <input name="url" placeholder="http://example.com/login" required></label>
+        <button>Check link</button>
+      </form>
+      <form id="message-form">
+        <label>Suspicious message <textarea name="message" rows="6" required></textarea></label>
+        <button>Check message</button>
+      </form>
+      <div id="result" hidden>
+        <h2 id="risk"></h2>
+        <ul id="reasons"></ul>
+      </div>
+    </section>
+
+    <section id="learn" hidden>
+      <details open><summary>Email phishing</summary><p>Mass emails posing as a trusted company. Check the sender's address and hover over links before clicking.</p></details>
+      <details><summary>Spear phishing</summary><p>A targeted message using your name, job or contacts. Confirm unusual requests through a separate channel.</p></details>
+      <details><summary>Smishing</summary><p>Phishing by SMS, such as fake delivery or bank alerts. Do not tap the link; open the official app instead.</p></details>
+      <details><summary>Vishing</summary><p>Phone calls asking for OTPs or passwords. Hang up and call the official number yourself.</p></details>
+    </section>
+
+    <section id="quiz" hidden>
+      <form id="quiz-form">
+        <div id="questions"></div>
+        <button id="quiz-submit" hidden>Submit answers</button>
+      </form>
+      <div id="quiz-result"></div>
+    </section>
+
+    <section id="report" hidden>
+      <form id="report-form">
+        <label>Link to report <input name="url" required></label>
+        <label>What happened? <textarea name="note" rows="3"></textarea></label>
+        <button>Send report</button>
+      </form>
+    </section>
+
+    <section id="account" hidden>
+      <form id="login-form">
+        <h2>Log in</h2>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Password <input name="password" type="password" required></label>
+        <button>Log in</button>
+      </form>
+      <form id="register-form">
+        <h2>Register</h2>
+        <label>Name <input name="name" required></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Password <input name="password" type="password" minlength="8" required></label>
+        <button>Create account</button>
+      </form>
+      <button id="load-reports">View reports (admin)</button>
+      <ul id="reports"></ul>
+      <button id="logout">Log out</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
